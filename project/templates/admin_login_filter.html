@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stayle.css') }}">
+</head>
+<body>
+<div class="container">
+
+    {% if not logged_in %}
+        <h1>Admin Login</h1>
+        {% if error %}
+            <p style="color:red;">{{ error }}</p>
+        {% endif %}
+        <form method="POST">
+            <input type="text" name="username" placeholder="Username" required><br>
+            <input type="password" name="password" placeholder="Password" required><br>
+            <button type="submit">Kirish</button>
+        </form>
+
+    {% else %}
+        <header>
+            <h1>Xush kelibsiz</h1>
+            <h2>MARDON GROUP SKLADIYA</h2>
+            <a href="{{ url_for('admin_logout') }}" style="color:#f87171;">Chiqish</a>
+        </header>
+
+        <section class="filter">
+            <form method="POST">
+                <input type="text" name="filter_name" placeholder="Ism bo‘yicha filtrlash">
+                <button type="submit">Filtrlash</button>
+            </form>
+        </section>
+
+        <section class="vipiska">
+            <h3>VIPISKA: Kim, Nima, Nechta, Narx, Sana</h3>
+            <table>
+                <tr>
+                    <th>ID</th>
+                    <th>Ism</th>
+                    <th>Narsa</th>
+                    <th>Nechta</th>
+                    <th>Narx</th>
+                    <th>Sana</th>
+                </tr>
+                {% for entry in entries %}
+                <tr>
+                    <td>{{ entry.id }}</td>
+                    <td>{{ entry.name }}</td>
+                    <td>{{ entry.item }}</td>
+                    <td>{{ entry.quantity }}</td>
+                    <td>{{ entry.price }}</td>
+                    <td>{{ entry.date }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </section>
+    {% endif %}
+
+</div>
+</body>
+</html>
